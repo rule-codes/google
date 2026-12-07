@@ -3,4 +3,5 @@ description: "Shared root namespace for Google documents."
 homepage: "https://rule.codes"
 readme:
   family: E
+embedded-target: Google
 layer: standards
