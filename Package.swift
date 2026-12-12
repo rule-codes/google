@@ -13,16 +13,16 @@ let package = Package(
     ],
     products: [
         .library(name: "Google", targets: ["Google"]),
-        .library(name: "Google Youtube", targets: ["Google Youtube"]),
-        .library(name: "Google Youtube HTTP Client", targets: ["Google Youtube HTTP Client"]),
-        .library(name: "Google Youtube Test Support", targets: ["Google Youtube Test Support"]),
+        .library(name: "Google YouTube", targets: ["Google YouTube"]),
+        .library(name: "Google YouTube HTTP Client", targets: ["Google YouTube HTTP Client"]),
+        .library(name: "Google YouTube Test Support", targets: ["Google YouTube Test Support"]),
     ],
     traits: [
-        .trait(name: "Youtube", description: "Google Youtube: YouTube's Data API as contracts with typed routes"),
+        .trait(name: "YouTube", description: "Google YouTube: YouTube's Data API as contracts with typed routes"),
         .trait(
             name: "HTTPClient",
-            description: "Google Youtube HTTP Client: Google's origins over http-client",
-            enabledTraits: ["Youtube"]
+            description: "Google YouTube HTTP Client: Google's origins over http-client",
+            enabledTraits: ["YouTube"]
         ),
     ],
     dependencies: [
@@ -49,7 +49,7 @@ let package = Package(
     targets: [
         .target(name: "Google"),
         .target(
-            name: "Google Youtube",
+            name: "Google YouTube",
             dependencies: [
                 .target(name: "Google"),
                 .product(name: "Interface", package: "interface"),
@@ -81,9 +81,9 @@ let package = Package(
             ]
         ),
         .target(
-            name: "Google Youtube HTTP Client",
+            name: "Google YouTube HTTP Client",
             dependencies: [
-                .target(name: "Google Youtube"),
+                .target(name: "Google YouTube"),
                 .product(name: "HTTP", package: "http-router"),
                 .product(name: "HTTP Client", package: "http-client"),
                 .product(name: "HTTP Client Interface", package: "http-client"),
@@ -92,17 +92,17 @@ let package = Package(
             ]
         ),
         .target(
-            name: "Google Youtube Test Support",
+            name: "Google YouTube Test Support",
             dependencies: [
-                .target(name: "Google Youtube")
+                .target(name: "Google YouTube")
             ]
         ),
         .testTarget(
-            name: "Google Youtube Tests",
+            name: "Google YouTube Tests",
             dependencies: [
-                .target(name: "Google Youtube"),
-                .target(name: "Google Youtube HTTP Client"),
-                .target(name: "Google Youtube Test Support"),
+                .target(name: "Google YouTube"),
+                .target(name: "Google YouTube HTTP Client"),
+                .target(name: "Google YouTube Test Support"),
                 .product(name: "Interface", package: "interface"),
                 .product(name: "Interface Test Support", package: "interface"),
                 .product(name: "Operation Walk", package: "operation"),
