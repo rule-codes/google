@@ -11,7 +11,7 @@
     import IETF_RFC_9110
     import Interface
     import Interface_Test_Support
-    import Interface_Walk
+    import Operation_Walk
     import Testing
 
     extension Google.Youtube.API {
@@ -252,9 +252,9 @@
         @Test
         func `the walk over the pages of comments reads every thread`() async throws {
             let youtube = Google.Youtube.API(sending: Google.Youtube.API.served(.holding(Test.holding())))
-            let limit = try #require(Interface.Walk.Limit(pages: 10, items: 100))
-            let threads = try await youtube.comments.walk(
-                Google.Youtube.Comments.List.self,
+            let limit = try #require(Operation.Walk.Limit(pages: 10, items: 100))
+            let threads = try await Google.Youtube.Comments.List.walk(
+                on: youtube.comments,
                 from: .init(videoId: Test.video, maxResults: 2, key: "key-invented"),
                 limit: limit
             )
