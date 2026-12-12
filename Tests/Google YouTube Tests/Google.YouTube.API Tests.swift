@@ -144,6 +144,19 @@
         }
 
         @Test
+        func `a call's address resolves its reference against the origin that serves it`() throws {
+            let comments = Google.YouTube.API.Call.comments(.list(.init(videoId: "abc", key: "k")))
+            let token = Google.YouTube.API.Call.tokens(.create(.refresh("kept", credential: .invented)))
+
+            #expect(
+                try Google.YouTube.API.address(of: comments).value
+                    == "https://www.googleapis.com/youtube/v3/commentThreads?part=snippet,replies&order=relevance"
+                    + "&textFormat=plainText&videoId=abc&key=k"
+            )
+            #expect(try Google.YouTube.API.address(of: token).value == "https://oauth2.googleapis.com/token")
+        }
+
+        @Test
         func `the consent address asks for a refresh token and carries the state`() throws {
             let consent = Google.YouTube.Consent(.invented, redirect: IETF.RFC.`3986`.URI(unchecked: "https://site.example/back"), state: "s 1")
 
