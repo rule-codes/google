@@ -35,7 +35,7 @@ let package = Package(
             traits: [.trait(name: "Interface")]
         ),
         .package(url: "https://github.com/rule-codes/json", branch: "main", traits: ["IETF_RFC_3339", "IETF_RFC_3986", "IETF_RFC_5646", "Macros"]),
-        .package(url: "https://github.com/rule-codes/form", branch: "main", traits: ["IETF_RFC_3986"]),
+        .package(url: "https://github.com/rule-codes/form", branch: "main", traits: ["Macros", "IETF_RFC_3986"]),
         .package(url: "https://github.com/rule-codes/coder", branch: "main", traits: ["Macros", "Syntax", "Map"]),
         .package(url: "https://github.com/rule-codes/byte", branch: "main"),
         .package(url: "https://github.com/rule-codes/cardinal", branch: "main"),
