@@ -28,7 +28,3 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 ### Google
 
 - `Google` (enum)
-
-## Laws
-
-- `Google` is an uninhabited namespace. A package of a Google publication declares `Google.Y` beneath it and depends on the product `Google` alone.
