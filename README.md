@@ -1,4 +1,4 @@
-# google
+# google-publications
 
 Shared root namespace for Google documents.
 
@@ -8,8 +8,8 @@ Licence: AGPL 3.0 only, or the [commercial licence](https://rule.codes/licence),
 
 ## Install
 
-- `.package(url: "https://github.com/rule-codes/google", branch: "main")`
-- `.product(name: "Google", package: "google")`
+- `.package(url: "https://github.com/rule-codes/google-publications", branch: "main")`
+- `.product(name: "Google", package: "google-publications")`
 
 ## Products
 
